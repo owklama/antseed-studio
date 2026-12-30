@@ -1,0 +1,9 @@
+echo "Running pre-push checks..."
+
+echo "→ unit tests"
+pnpm test
+
+echo "→ build"
+pnpm build
+
+echo "✓ Pre-push checks passed."

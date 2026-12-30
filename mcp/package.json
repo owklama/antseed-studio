@@ -1,0 +1,27 @@
+{
+  "name": "antseed-studio-mcp",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@10.28.0",
+  "description": "Local MCP server for Antseed Studio: lets an agent on this machine make images and video on the Antseed network, paid from its own capped deposit. Kept apart from the web app because it needs a native module.",
+  "bin": {
+    "antseed-studio-mcp": "bin/antseed-studio-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node bin/antseed-studio-mcp.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "node-datachannel": "0.7.0",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "node-datachannel"
+    ]
+  }
+}

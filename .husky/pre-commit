@@ -1,0 +1,9 @@
+echo "Running pre-commit checks..."
+
+echo "→ lint-staged (oxlint on staged files)"
+pnpm exec lint-staged
+
+echo "→ type check"
+pnpm typecheck
+
+echo "✓ Pre-commit checks passed."

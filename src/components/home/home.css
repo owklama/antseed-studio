@@ -1,0 +1,57 @@
+/*
+  The payment card's picture: Antseed's ant, cut out, standing at the card's
+  far side in a pool of light, with its feet just under the card's edge. It
+  rises and settles slowly, as if breathing.
+
+  Plain CSS, because the motion needs keyframes; loaded by PaymentCard.tsx.
+*/
+
+.home-hero {
+  position: absolute;
+  inset: 0 0 0 55%;
+  pointer-events: none;
+}
+
+.home-hero-light {
+  position: absolute;
+  right: 8%;
+  bottom: -30%;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 999px;
+  background-image: radial-gradient(closest-side, rgb(255 255 255 / 0.55), transparent);
+}
+
+.home-hero-ant {
+  position: absolute;
+  right: 18%;
+  bottom: -1.75rem;
+  width: auto;
+  height: 15.5rem;
+  filter: drop-shadow(0 14px 18px rgb(4 20 12 / 0.28));
+}
+
+/* An ant drawn from the waist up stands on the card's floor itself, and is a little shorter. */
+.home-hero-ant-seated {
+  bottom: 0;
+  height: 12.5rem;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-ant {
+    animation: home-hero-breathe 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes home-hero-breathe {
+  from {
+    translate: 0 0;
+    rotate: -1.5deg;
+  }
+
+  to {
+    translate: 0 -6px;
+    rotate: 1.5deg;
+  }
+}

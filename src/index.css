@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+/* Width and weight axes: the room's title is set at the widest, heaviest end. */
+@import '@fontsource-variable/anybody/wdth.css';
+
+/*
+  A dark studio: near-black surfaces, large soft cards, pill controls, and one
+  accent, AntSeed's mint, kept for the thing you are about to do (the generate
+  button, the selection being edited, the connected wallet). Edit strips on the
+  timeline carry frames of the footage, so the picture supplies the colour.
+*/
+@theme {
+  /* A step's panel easing in as the one before it finishes. */
+  --animate-step-in: step-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pop-in: pop-in 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Only for the room's title. */
+  --font-wide: 'Anybody Variable', 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /*
+    Surfaces, darkest to lightest: cool greys with a little blue in them,
+    measured from the reference app. The page (bench), the panels on it
+    (panel), cards and lanes on a panel (well), then buttons and the current
+    tab (raised).
+  */
+  --color-bench: #0f1113;
+  --color-panel: #131416;
+  --color-well: #1c1e21;
+  --color-raised: #27292c;
+  --color-hover: #2e3034;
+  --color-line: #2c2e31;
+  --color-line-soft: #1f2124;
+  /* Cards and tiles in the tool column: a sheen from card (top) to card-low (bottom). */
+  --color-card: #27292c;
+  --color-card-low: #1c1e21;
+
+  /* Ink */
+  --color-ink: #f7f7f8;
+  --color-ink-2: #898a8b;
+  --color-ink-3: #737475;
+
+  /* Accent: AntSeed mint */
+  --color-seed: #3dffa2;
+  --color-seed-bright: #74ffbd;
+  --color-on-seed: #04140c;
+
+  /* Light surfaces: strip labels, the export button, the time flag */
+  --color-paper: #ffffff;
+  --color-on-paper: #0a0a0b;
+
+  --color-danger: #ff5d6c;
+
+  /* Type scale */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+
+  /* Radii grow with the size of the thing */
+  --radius-strip: 8px;
+  --radius-ctl: 12px;
+  --radius-card: 16px;
+  --radius-panel: 22px;
+}
+
+@layer utilities {
+  /* The widest, heaviest cut of the title face. */
+  .font-wide {
+    font-family: var(--font-wide);
+    font-weight: 900;
+    font-stretch: 150%;
+    font-variation-settings:
+      'wght' 900,
+      'wdth' 150;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root,
+  /* RainbowKit wraps the app in a box of its own. Without a height it grows with
+     its content, the pages stop scrolling inside themselves, and the whole
+     window slides up when something below the fold takes the focus. */
+  #root > [data-rk] {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bench);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    /* The room is a fixed bench; below its minimum width it scrolls sideways. */
+    overflow: auto hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-seed);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-seed);
+    color: var(--color-on-seed);
+  }
+}
+
+@layer utilities {
+  /* Timecode and prices: digits must not shift as they change. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  .scroll-none {
+    scrollbar-width: none;
+  }
+}
+
+/* A strip that is still rendering: light travels along it. */
+@keyframes strip-render {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+.strip-rendering {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(255 255 255 / 0.1) 0 7px,
+    transparent 7px 14px
+  );
+  background-size: 28px 28px;
+  animation: strip-render 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-rendering {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

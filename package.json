@@ -1,0 +1,94 @@
+{
+  "name": "antseed-studio",
+  "description": "AI image and video studio on the Antseed peer-to-peer network: generate and edit in the browser, paid per request in USDC on Base",
+  "private": true,
+  "version": "0.0.0",
+  "license": "GPL-3.0-only",
+  "author": "Dean Shaked",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/owklama/antseed-studio.git"
+  },
+  "homepage": "https://github.com/owklama/antseed-studio",
+  "bugs": {
+    "url": "https://github.com/owklama/antseed-studio/issues"
+  },
+  "keywords": [
+    "antseed",
+    "ai",
+    "video",
+    "image",
+    "video-editing",
+    "generative-ai",
+    "usdc",
+    "base",
+    "react",
+    "vite"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "local": "pnpm install && pnpm relay:install && pnpm run \"/^(dev|relay)$/\"",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "test:scripts": "node --test scripts/pr-guard.test.mjs",
+    "check:sellers": "node scripts/check-sellers.mjs",
+    "preview": "vite preview",
+    "prepare": "husky",
+    "relay:install": "pnpm --dir relay install",
+    "relay": "pnpm --dir relay start",
+    "mcp:install": "pnpm --dir mcp install",
+    "mcp": "node mcp/bin/antseed-studio-mcp.mjs",
+    "mcp:typecheck": "tsc -p mcp/tsconfig.json",
+    "mcp:test": "vitest run --config mcp/vitest.config.ts"
+  },
+  "dependencies": {
+    "@antseed/web-sdk": "0.1.65",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@rainbow-me/rainbowkit": "2.2.11",
+    "@tanstack/react-query": "^5.108.9",
+    "ethers": "~6.16.0",
+    "lucide-react": "^1.96.0",
+    "mediabunny": "1.66.8",
+    "qr": "0.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "viem": "^2.58.15",
+    "wagmi": "2.19.5",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxlint": "^1.98.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": "oxlint"
+  },
+  "pnpm": {
+    "overrides": {
+      "ws@>=8.0.0 <8.23.0": "^8.23.0",
+      "es-toolkit@>=1.26.0 <1.53.1": "^1.53.1"
+    }
+  }
+}

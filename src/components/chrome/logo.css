@@ -1,0 +1,122 @@
+/*
+  The mark on the top bar: the ant on a mint tile. Under the pointer or
+  keyboard focus a deeper green sweeps across the tile behind a band of
+  light, and the ant pales as the band passes it. Greens only.
+
+  Plain CSS, because the sweep needs layers of its own; it is loaded by
+  Logo.tsx, which holds the ant's walk.
+*/
+
+.logo-tile {
+  position: relative;
+  /* Keeps the layers between the tile's own colour and the ant. */
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--color-seed, #3dffa2);
+}
+
+/*
+  The deeper green, behind a mask with a soft diagonal edge. At rest the mask
+  sits off the tile; under the pointer it slides across, so the colour arrives
+  as a sweep and not as a fade.
+*/
+.logo-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(135deg, #17c57c, #0a9a5c 55%, #2fe394);
+  mask-image: linear-gradient(115deg, #000 42%, transparent 58%);
+  mask-size: 320% 100%;
+  mask-position: 100% 0;
+  mask-repeat: no-repeat;
+}
+
+/* The band of light that rides the edge of the sweep. */
+.logo-tile::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% 0;
+  z-index: -1;
+  width: 55%;
+  background-image: linear-gradient(105deg, transparent, rgb(220 255 238 / 0.85) 50%, transparent);
+  transform: translateX(-130%) skewX(-12deg);
+  opacity: 0;
+}
+
+.logo-tile:hover::before,
+.logo-tile:focus-visible::before {
+  mask-position: 0 0;
+}
+
+.logo-ant {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-on-seed, #04140c);
+  /* A limb may swing a little past the drawing's own edge. */
+  overflow: visible;
+}
+
+.logo-tile:hover .logo-ant,
+.logo-tile:focus-visible .logo-ant {
+  color: #eafff4;
+}
+
+/* Everything that moves is here, so that with reduced motion the mark only changes colour. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-tile {
+    transition:
+      transform 360ms cubic-bezier(0.3, 0.7, 0.2, 1),
+      box-shadow 320ms ease-out;
+  }
+
+  .logo-tile::before {
+    transition: mask-position 620ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Out, the band simply fades where it is; in, it crosses the tile once. */
+  .logo-tile::after {
+    transition: opacity 200ms ease-out;
+  }
+
+  .logo-tile:hover::after,
+  .logo-tile:focus-visible::after {
+    animation: logo-shimmer 620ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* The ant pales as the band reaches the middle of the tile. */
+  .logo-ant {
+    transition: color 260ms ease-out 140ms;
+  }
+
+  .logo-tile:hover,
+  .logo-tile:focus-visible {
+    box-shadow: 0 4px 16px rgb(61 255 162 / 0.35);
+  }
+
+  .logo-tile:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
+}
+
+@keyframes logo-shimmer {
+  from {
+    transform: translateX(-130%) skewX(-12deg);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(230%) skewX(-12deg);
+    opacity: 1;
+  }
+}

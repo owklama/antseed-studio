@@ -1,0 +1,20 @@
+# A change to these can run code on install or in CI, steer the coding agents that work on this repository, or
+# change how money moves. The maintainer reviews every change to them. This takes effect once "Require review
+# from Code Owners" is turned on for the branch in the repository's settings.
+/.github/                 @owklama
+/.husky/                  @owklama
+/AGENTS.md                @owklama
+/scripts/                 @owklama
+/package.json             @owklama
+/pnpm-lock.yaml           @owklama
+/mcp/package.json         @owklama
+/mcp/pnpm-lock.yaml       @owklama
+/relay/                   @owklama
+/vite.config.ts           @owklama
+/playwright.config.ts     @owklama
+
+# The money paths (docs/CONTRIBUTING.md, "Money paths").
+/src/network/             @owklama
+/src/live/                @owklama
+/src/app/contentSecurityPolicy.ts  @owklama
+/mcp/src/                 @owklama
