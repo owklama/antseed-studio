@@ -18,6 +18,10 @@ change. Pick anything up in your own fork or as a pull request here.
       Blender: send a render or a viewport frame as the starting picture, make
       textures, images and video for a scene from a prompt, and bring the
       results back into the project.
+- [ ] **AI Director.** A chat inside the studio with an AI director: describe
+      what you want made and it plans the shots, then makes and edits the
+      images and video itself, using the same tools the studio's MCP server
+      gives an agent.
 
 ## Taking one
 
